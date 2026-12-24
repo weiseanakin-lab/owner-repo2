@@ -449,7 +449,7 @@ handlers.SetQuality = function(state, payload)
 	return true, "Grafikqualität: " .. quality
 end
 
-startThrow.OnServerInvoke = function(player)
+startThrow.OnServerInvoke:Connect(function(player)
 	local state = states[player]
 	if not state or state.Data._ReadOnly then
 		return nil, "Spieldaten sind nicht verfügbar."
@@ -476,9 +476,9 @@ startThrow.OnServerInvoke = function(player)
 		StartTime = state.ThrowSession.StartTime,
 		Duration = state.ThrowSession.Duration,
 	}
-end
+end)
 
-releaseThrow.OnServerEvent = function(player)
+releaseThrow.OnServerEvent:Connect(function(player)
 	local state = states[player]
 	if not state or not state.ThrowSession then
 		return
@@ -520,9 +520,9 @@ releaseThrow.OnServerEvent = function(player)
 	SendData(player, state)
 	SendAction(player, true, "Taube entdeckt: " .. definition.Name)
 	ScheduleSave(player, state)
-end
+end)
 
-actionEvent.OnServerEvent = function(player, action, payload)
+actionEvent.OnServerEvent:Connect(function(player, action, payload)
 	local state = states[player]
 	if not state then
 		return
@@ -547,7 +547,7 @@ actionEvent.OnServerEvent = function(player, action, payload)
 		SendData(player, state)
 		ScheduleSave(player, state)
 	end
-end
+end)
 
 WorldBuilder.BuildIsland()
 WorldBuilder.BuildCorridor()
