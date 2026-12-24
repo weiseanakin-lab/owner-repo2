@@ -1,0 +1,6 @@
+.rojo/
+.vscode/
+node_modules/
+*.rbxl
+*.rbxlx
+*.json.user
